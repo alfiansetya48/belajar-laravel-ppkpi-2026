@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use RealRashid\SweetAlert\Facades\Alert;
+
 
 class LoginController extends Controller
 {
@@ -15,7 +17,7 @@ class LoginController extends Controller
     public function actionLogin(Request $request){
         $credentials = $request->validate([
             'email' => 'email|required',
-            'password' =>'required|min:6'
+            'password' =>'required|min:6',
         ]);
 
         //jika email dan password ditemukan
@@ -23,8 +25,9 @@ class LoginController extends Controller
             $request->session()->regenerate();
             return redirect()->intended('dashboard');
         }
+        Alert::warning('Upss', 'Email dan Password yang anda masukkan salah');
 
-        return back()->withErrors(['email'=>'Email dan password yang anda masukkan salah!'])->onlyInput('email');
+        return back()->withErrors(['email' => 'Email dan Password yang anda masukkan salah!'])->onlyInput('email');
     }
 
     public function logout(Request $request){

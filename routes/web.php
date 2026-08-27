@@ -27,8 +27,8 @@ Route::get('login', [LoginController::class, 'login'])->name('login');
 
 Route::middleware('auth')->group(function(){
 // Resource : get, post ,put, delete
-
+Route::resource('user', UserController::class);
 Route::get('logout',[LoginController::class,'logout'])->name('logout');
 });
-Route::resource('user', UserController::class);
+
 

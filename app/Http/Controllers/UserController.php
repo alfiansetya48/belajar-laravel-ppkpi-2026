@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
 {
@@ -40,7 +41,8 @@ class UserController extends Controller
         ]);
 
         User::create($validate);
-        return redirect()->route('user.index');
+        Alert::warning('User berhasil diubah', 'Success');
+        // return redirect()->route('user.index');
         return redirect()->to('user')->with('success', 'User berhasil ditambah');
     }
 
@@ -81,6 +83,7 @@ class UserController extends Controller
         $user->name = $validate['name'];
         $user->email = $validate['email'];
         $user->save();
+        Alert::warning('User berhasil diubah', 'Success');
         return redirect()->route('user.index')->with('success', 'User berhasil di ubah');
     }
 
@@ -90,6 +93,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $user->delete();
+        Alert::warning('User berhasil diubah', 'Success');
         return redirect()->route('user.index')->with('success', 'User berhasil di hapus');
     }
 }
