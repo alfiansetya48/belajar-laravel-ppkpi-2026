@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\LatihanController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 
@@ -28,6 +30,8 @@ Route::get('login', [LoginController::class, 'login'])->name('login');
 Route::middleware('auth')->group(function(){
 // Resource : get, post ,put, delete
 Route::resource('user', UserController::class);
+Route::resource('product', ProductController::class);
+Route::resource('category', CategoryController::class);
 Route::get('logout',[LoginController::class,'logout'])->name('logout');
 });
 
